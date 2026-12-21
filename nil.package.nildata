@@ -1,0 +1,10 @@
+nildata 1
+object
+  schema is "nil.package.v1"
+  name is "nillayout"
+  description is "Logical rectangles, insets, equal tracks and pointer hit testing for Matrix"
+  license is "MIT"
+  importPaths is an array
+    item is "src"
+  end array
+end object

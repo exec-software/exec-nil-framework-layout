@@ -1,0 +1,62 @@
+@pragma once
+book nillayout
+
+!!! Logical coordinates grow right and down. The far edges are exclusive.
+public LayoutBox begin record
+    field x as override double
+    field y as override double
+    field width as override double
+    field height as override double
+end record
+
+nonnegative receives amount as override double returns override double begin paragraph
+    when amount is less than 0.0 then give 0.0 end when
+    give amount
+end paragraph
+
+public make-box receives x as override double, y as override double, width as override double, height as override double returns LayoutBox begin paragraph
+    give build LayoutBox with x being x, y being y, width being (nonnegative with width), height being (nonnegative with height)
+end paragraph
+
+public hit-test receives bounds as LayoutBox, x as override double, y as override double returns boolean begin paragraph
+    give x is at least bounds.x and x is less than (bounds.x plus bounds.width) and y is at least bounds.y and y is less than (bounds.y plus bounds.height)
+end paragraph
+
+inset-distance receives extent as override double, amount as override double returns override double begin paragraph
+    when amount is greater than (extent over 2.0) then give extent over 2.0 end when
+    give nonnegative with amount
+end paragraph
+
+!!! Padding that consumes an axis collapses that axis at its center.
+public inset-box receives bounds as LayoutBox, horizontal as override double, vertical as override double returns LayoutBox begin paragraph
+    value dx is inset-distance with bounds.width, horizontal
+    value dy is inset-distance with bounds.height, vertical
+    give make-box with bounds.x plus dx, bounds.y plus dy, bounds.width minus 2.0 times dx, bounds.height minus 2.0 times dy
+end paragraph
+
+!!! Count and index are checked before computing a stride. A gap that
+!!! consumes the available space leaves no clickable cells.
+cell-box receives bounds as LayoutBox, index as number, count as number, gap as override double, horizontal-track as boolean returns LayoutBox begin paragraph
+    when count is less than 1 or index is less than 0 or index is at least count then
+        give make-box with bounds.x, bounds.y, 0.0, 0.0
+    end when
+    variable extent as override double is bounds.height
+    when horizontal-track then set extent to bounds.width end when
+    value spacing is nonnegative with gap
+    value available is extent minus spacing times ((count minus 1) becomes override double)
+    when available is at most 0.0 then give make-box with bounds.x, bounds.y, 0.0, 0.0 end when
+    value size is available over (count becomes override double)
+    value offset is (index becomes override double) times (size plus spacing)
+    when horizontal-track then give make-box with bounds.x plus offset, bounds.y, size, bounds.height end when
+    give make-box with bounds.x, bounds.y plus offset, bounds.width, size
+end paragraph
+
+!!! Pick the zero-based child of an evenly divided horizontal row.
+public row-cell receives bounds as LayoutBox, index as number, count as number, gap as override double returns LayoutBox begin paragraph
+    give cell-box with bounds, index, count, gap, yes
+end paragraph
+
+!!! Pick the zero-based child of an evenly divided vertical column.
+public column-cell receives bounds as LayoutBox, index as number, count as number, gap as override double returns LayoutBox begin paragraph
+    give cell-box with bounds, index, count, gap, no
+end paragraph

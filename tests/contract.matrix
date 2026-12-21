@@ -1,0 +1,36 @@
+book layout_checks
+read everything from nillayout
+
+main returns override integer begin paragraph
+    value panel is make-box with -12.0, 20.0, 320.0, 140.0
+    value inside is inset-box with panel, 8.0, 4.0
+    when inside.x does not equal -4.0 or inside.y does not equal 24.0 then give 1 end when
+    when inside.width does not equal 304.0 or inside.height does not equal 132.0 then give 2 end when
+    value right-cell is row-cell with inside, 1, 2, 8.0
+    value button is column-cell with right-cell, 1, 2, 4.0
+    when button.x does not equal 152.0 or button.y does not equal 92.0 then give 3 end when
+    when button.width does not equal 148.0 or button.height does not equal 64.0 then give 4 end when
+    when not (hit-test with button, 152.0, 92.0) then give 5 end when
+    when (hit-test with button, 300.0, 93.0) or (hit-test with button, 153.0, 156.0) then give 6 end when
+    when (hit-test with button, 151.9, 93.0) or (hit-test with button, 153.0, 91.9) then give 7 end when
+    value squeezed is inset-box with panel, 200.0, -1.0
+    when squeezed.x does not equal 148.0 or squeezed.width does not equal 0.0 or squeezed.height does not equal 140.0 then give 8 end when
+    when hit-test with squeezed, 148.0, 40.0 then give 9 end when
+    value empty is make-box with 0.0, 0.0, -2.0, -1.0
+    when empty.width does not equal 0.0 or empty.height does not equal 0.0 then give 10 end when
+    value left-half is row-cell with panel, 0, 2, -1.0
+    value right-half is row-cell with panel, 1, 2, 0.0
+    when (hit-test with left-half, 148.0, 21.0) or not (hit-test with right-half, 148.0, 21.0) then give 11 end when
+    value one-cell is column-cell with panel, 0, 1, 999.0
+    when one-cell.height does not equal 140.0 or one-cell.y does not equal 20.0 then give 12 end when
+    value invalid is row-cell with panel, 0, 0, 0.0
+    value past is column-cell with panel, 2, 2, 0.0
+    value before is row-cell with panel, -1, 2, 0.0
+    value crowded is column-cell with panel, 2, 3, 80.0
+    when invalid.width plus past.height plus before.width plus crowded.height does not equal 0.0 then give 13 end when
+    value narrow is make-box with 0.0, 0.0, 5.0, 2.0
+    value second is row-cell with narrow, 1, 2, 0.0
+    when second.x does not equal 2.5 or second.width does not equal 2.5 then give 14 end when
+    say "PASS"
+    give 0
+end paragraph
