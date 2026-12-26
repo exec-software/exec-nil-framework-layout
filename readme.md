@@ -5,6 +5,8 @@ Use one rectangle to draw a control and decide whether a pointer hit it.
 source package for computing insets, equal rows and columns, and hit targets.
 The calculations run without a window, renderer, or platform library.
 
+[Support Execute Software on Ko-fi](https://ko-fi.com/execsoftware)
+
 ## Divide a panel into four cells
 
 The example below selects the top-right cell of a 320 × 160 panel. After
@@ -82,4 +84,4 @@ interpreter and native compiler.
 python3 -B tests/test_package.py --sdk "$NIL_SDK"
 ```
 
-[API source](src/nillayout/package.matrix) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Support Execute Software](https://ko-fi.com/execsoftware) · [MIT license](LICENSE)
+[API source](src/nillayout/package.matrix) · [Contributing](CONTRIBUTING.md) · [Contributors](contributors.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
