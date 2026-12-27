@@ -1,7 +1,7 @@
 # nil-layout
 
 Use one rectangle to draw a control and decide whether a pointer hit it.
-`nillayout` is a [Matrix](https://github.com/exec-software/exec-nil-framework)
+`nillayout` is a [Matrix](https://github.com/exec-software/exec-nilf)
 source package for computing insets, equal rows and columns, and hit targets.
 The calculations run without a window, renderer, or platform library.
 
@@ -29,7 +29,7 @@ end paragraph
 
 ## Use the package
 
-Install Git and a [NIL SDK with source package support](https://github.com/exec-software/exec-nil-framework/blob/874621388dc3ea280c11245ae317490b0163c202/docs/tools/packages.md).
+Install Git and a [NIL SDK with source package support](https://github.com/exec-software/exec-nilf/blob/874621388dc3ea280c11245ae317490b0163c202/docs/tools/packages.md).
 Add this dependency inside the project object in `nil.project.nildata`.
 If the project already has a `dependencies` array, add just the item.
 
@@ -37,7 +37,7 @@ If the project already has a `dependencies` array, add just the item.
   dependencies is an array
     item is an object
       name is "nillayout"
-      git is "https://github.com/exec-software/exec-nil-framework-layout.git"
+      git is "https://github.com/exec-software/exec-nilf-layout.git"
       commit is "d5e7398b882fc7df8923f14294d84109a0122927"
     end object
   end array
@@ -53,7 +53,7 @@ nilbuild run --locked
 
 Commit `nil.lock.nildata` with the application. The API is experimental.
 Use the same revision throughout the dependency tree, including packages
-such as [nil-displacer](https://github.com/exec-software/exec-nil-framework-displacer).
+such as [nil-displacer](https://github.com/exec-software/exec-nilf-displacer).
 
 ## Coordinate rules
 
@@ -85,3 +85,7 @@ python3 -B tests/test_package.py --sdk "$NIL_SDK"
 ```
 
 [API source](src/nillayout/package.matrix) · [Contributing](CONTRIBUTING.md) · [Contributors](contributors.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
+
+## Source package
+
+[Package NIL Layout with Djinn](docs/djinn.md).

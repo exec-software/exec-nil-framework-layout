@@ -1,6 +1,6 @@
 # Reporting security issues
 
-Use [private vulnerability reporting](https://github.com/exec-software/exec-nil-framework-layout/security/advisories/new)
+Use [private vulnerability reporting](https://github.com/exec-software/exec-nilf-layout/security/advisories/new)
 when available. Otherwise, open an issue asking for a private channel without
 publishing exploit details, credentials or private data.
 
