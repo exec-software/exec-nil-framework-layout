@@ -75,6 +75,11 @@ returns an empty box. Empty boxes never match a hit.
 
 ## Test the package
 
+Package CI fetches the framework’s [pinned source units](docs/adr/0002-framework-checkout.md).
+If you build from a framework clone, run `git submodule update --init --recursive`
+in that clone after selecting a revision. This also works with single-tree
+revisions such as the current pin.
+
 From this repository, set `NIL_SDK` to the [pinned SDK](framework-revision.txt)
 built with LLVM. The Python 3 test fetches the current Git commit into an
 isolated cache and runs the [consumer](tests/contract.matrix) with both the
